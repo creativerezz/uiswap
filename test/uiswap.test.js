@@ -63,6 +63,33 @@ test('comparison identifies shared values and differences', async () => {
   assert.match(report(stripe, linear), /B only — 12px, 20px/);
 });
 
+test('What’s New supports direct links, browser history and mobile navigation', async (t) => {
+  const url = await listen(t, createApp());
+  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.setDefaultTimeout(5000);
+  const news = page.getByRole('link', { name: 'What’s New' });
+  const heading = page.getByRole('heading', { name: 'What’s New' });
+  await page.goto(url + '/#whats-new');
+  await heading.waitFor();
+  assert.equal(await news.getAttribute('aria-current'), 'page');
+  assert.equal(await page.locator('#updates li').count(), 4);
+  if (process.env.SNAPSHOTS) await page.screenshot({ path: '.tmp/news.png' });
+  await page.getByRole('link', { name: 'Back to library' }).click();
+  await page.getByRole('searchbox').fill('Stripe');
+  await page.setViewportSize({ width: 320, height: 740 });
+  await news.click();
+  await heading.waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole('button', { name: 'Toggle dark mode' }).click();
+  if (process.env.SNAPSHOTS) await page.screenshot({ path: '.tmp/news-mobile.png', fullPage: true });
+  await page.goBack();
+  await page.getByRole('searchbox').waitFor();
+  assert.equal(await page.getByRole('searchbox').inputValue(), 'Stripe');
+  assert.equal(await news.getAttribute('aria-current'), null);
+});
+
 test('Chrome renders the library, filters, measures a fixture and downloads its JSON', async (t) => {
   const url = await listen(t, createApp());
   const site = await listen(

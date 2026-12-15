@@ -114,6 +114,67 @@ nav {
   width: 20px;
   height: 20px;
 }
+#news {
+  height: 100%;
+  white-space: nowrap;
+}
+#news[aria-current] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px currentColor;
+}
+#updates {
+  max-width: 720px;
+  padding: clamp(28px, 5vw, 64px) 0;
+}
+#updates > a {
+  font-size: 14px;
+  color: var(--accent);
+}
+#updates > a svg {
+  transform: rotate(180deg);
+}
+#updates h1 {
+  margin: 20px 0 32px;
+}
+.release-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 28px 0 16px;
+  border-top: 1px solid var(--line);
+}
+.release-meta span,
+#updates li > span {
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+#updates ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#updates li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 24px;
+}
+#updates li > span {
+  padding: 10px;
+}
+#updates h3 {
+  margin: 0 0 4px;
+}
+#updates p {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 64ch;
+}
 .hero {
   text-align: center;
   position: relative;
@@ -556,8 +617,8 @@ article p + p {
   #theme {
     padding-left: 13px;
   }
-  nav button:not(#theme) svg,
-  nav a:not(.brand) svg {
+  #news svg,
+  nav [data-icon] span {
     display: none;
   }
   .hero {
