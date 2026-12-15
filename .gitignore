@@ -19,6 +19,7 @@ prompts/
 extract*.js
 extract*.mjs
 server.js
+!src/server.js
 lib/
 
 # Generated working files

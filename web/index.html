@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UISwap — Design system extractor</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="" />UISwap</a>
+        <button id="guide" data-icon="terminal">CLI guide</button>
+        <a
+          href="https://github.com/creativerezz/uiswap"
+          target="_blank"
+          rel="noopener"
+          data-icon="github"
+          >GitHub</a
+        >
+        <button
+          id="theme"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          data-icon="moon"
+        ></button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <canvas aria-hidden="true"></canvas>
+        <h1>Extract a design system</h1>
+        <p>Turn a website’s colors, typography, and spacing into reusable design tokens.</p>
+        <form id="capture">
+          <span data-icon="globe"></span>
+          <input
+            id="url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Enter a website URL"
+            required
+            aria-label="Website URL"
+          />
+          <button class="primary" data-icon="arrow">Extract</button>
+        </form>
+        <div id="status" role="status"></div>
+      </section>
+      <section class="wrap library" aria-labelledby="heading">
+        <div class="tools">
+          <h2 id="heading">Design library <span id="count"></span></h2>
+          <label class="search"
+            ><span data-icon="search"></span
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search library"
+              aria-label="Search library"
+          /></label>
+          <div class="modes">
+            <button data-icon="grid" aria-label="Grid view" aria-pressed="true" id="grid"></button>
+            <button data-icon="list" aria-label="List view" aria-pressed="false" id="list"></button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <p id="empty" hidden>No matching designs. <button id="clear">Clear search</button></p>
+      </section>
+    </main>
+    <footer class="wrap">
+      UISwap by Reza Jafar
+      <span
+        >Examples from
+        <a href="https://github.com/byadityaraj/designmd">DesignMD by Aditya Raj</a></span
+      >
+    </footer>
+    <dialog id="detail" aria-labelledby="title">
+      <div class="top">
+        <div>
+          <h2 id="title"></h2>
+          <small id="meta"></small>
+        </div>
+        <button data-icon="close" aria-label="Close" class="close"></button>
+      </div>
+      <div id="tabs"></div>
+      <div id="content"></div>
+      <div class="actions">
+        <button id="copy" data-icon="copy">Copy</button>
+        <button class="primary" id="download" data-icon="download">Download</button>
+      </div>
+      <div id="feedback" role="status"></div>
+    </dialog>
+    <dialog id="help" aria-labelledby="guideTitle">
+      <div class="top">
+        <h2 id="guideTitle">CLI guide</h2>
+        <button data-icon="close" aria-label="Close" class="close"></button>
+      </div>
+      <article>
+        <p>Run these commands from the UISwap folder with Node.js 22+ and Chrome installed.</p>
+        <pre>
+npm ci
+node src/cli.js example.com &gt; DESIGN.md
+node src/cli.js example.com skill &gt; SKILL.md
+node src/cli.js example.com css &gt; tokens.css
+node src/cli.js example.com json &gt; tokens.json</pre>
+        <p>
+          Use trusted URLs. A fresh Chrome session loads the page and measures its rendered styles
+          locally. The CLI writes the result to standard output.
+        </p>
+        <p>Browser captures stay in this tab until you refresh. Download files to keep them.</p>
+      </article>
+    </dialog>
+  </body>
+</html>
