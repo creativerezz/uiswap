@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -54,6 +55,32 @@ test('only the local app can start browser captures from the web', async (t) => 
   });
   assert.equal(response.status, 403);
   assert.equal((await fetch(url + '/package.json')).status, 404);
+});
+
+async function start(port) {
+  const child = spawn(process.execPath, ['src/start.js'], {
+    cwd: new URL('..', import.meta.url),
+    env: { ...process.env, PORT: port },
+    timeout: 10000,
+  });
+  let output = '';
+  child.stdout.on('data', (chunk) => (output += chunk));
+  child.stderr.on('data', (chunk) => (output += chunk));
+  const code = await new Promise((resolve) => child.on('close', resolve));
+  return { code, output };
+}
+
+test('starting on a busy port explains what is using it', async (t) => {
+  const running = await listen(t, createApp());
+  const again = await start(new URL(running).port);
+  assert.equal(again.code, 0);
+  assert.match(again.output, new RegExp('already running at ' + running));
+
+  const other = await listen(t, createServer((req, res) => res.end('something else')));
+  const blocked = await start(new URL(other).port);
+  assert.equal(blocked.code, 1);
+  assert.match(blocked.output, /in use by another program.*PORT=/s);
+  assert.doesNotMatch(blocked.output, /at Server/);
 });
 
 test('comparison identifies shared values and differences', async () => {
