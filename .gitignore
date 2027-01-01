@@ -24,6 +24,7 @@ lib/
 
 # Generated working files
 node_modules/
+dist/
 *.log
 
 # Stray captures dropped at repo root (move into screenshots/ or assets/ to commit)
